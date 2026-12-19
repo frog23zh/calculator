@@ -1,7 +1,6 @@
 package com.example.demo.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,10 +18,12 @@ public class CalculatorRequest {
     @NotBlank(message="IP must not be blank!")
     private String ip;
 
-    @NotBlank(message="Prefix must not be blank!")
+    @NotNull(message = "Prefix must not be null!")
+    @Min(value = 0, message = "Prefix must be >= 0")
+    @Max(value = 32, message = "Prefix must be <= 32")
     private Integer prefix;
 
-    @Size(max=20, message="Maximum 20 IP addresses allowed!")
+    @Size(max = 20, message = "Maximum 20 IP addresses allowed!")
     private List<String> ips;
 
 }
